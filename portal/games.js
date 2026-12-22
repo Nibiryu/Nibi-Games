@@ -12,7 +12,7 @@ const games = [
     title: "高貴な雌龍の家に泊めてもらう話（おなら有り）",
     endings: 5,
     saveKey: "velsia.v5",
-    description: "雨の森で出会ったのは、竜の姫ヴェルシア。橋が架かるまでの三日間、彼女の屋敷で過ごすことに。",
+    description: "雨の森で出会ったのは、竜の姫ヴェルシア。橋が架かるまでの三日間、彼女の屋敷で過ごすことに。文章のつながりが自動翻訳かな？ってレベル、あと画像が低クオなのと雨音がなんかきもいので注意",
     cover: "games/Velsia_VN/assets/bg/end1.png",
     url: "games/Velsia_VN/Velsia_VN.html"
   },
