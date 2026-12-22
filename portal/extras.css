@@ -1,0 +1,9 @@
+.ad{position:relative}
+.ad button{position:absolute;right:8px;top:8px;border:1px solid #dae0df;border-radius:50%;background:white;color:#344443;font:24px/1 Arial;width:38px;height:38px;cursor:pointer}
+.ad button:hover,.ad button:focus-visible{background:#e3f5ee;border-color:#198371}
+.badge{display:inline-block;background:#eff1f3;color:#455057;padding:3px 9px;margin-right:10px;border-radius:5px;letter-spacing:.08em}
+.dots{display:inline-flex;gap:4px;margin-left:12px;vertical-align:middle}
+.dots>*{width:14px;height:6px;background:#dee7e4;border-radius:4px}
+.dots b{background:#198371}
+@media(max-width:740px){.ad button{right:18px;top:18px}}
+.ai-warning{display:flex;align-items:center;gap:3px 10px;flex-wrap:wrap;margin-top:10px;padding:7px 10px;border:1px solid #efb850;background:#fff6df;color:#643707;border-radius:9px;font-size:14px;font-weight:600}.ai-warning b{color:#9a390c;font-size:15px}

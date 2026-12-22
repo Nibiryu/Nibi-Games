@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>にびりぅが創作の息抜きにAIに作らせた物語たち</title>
+<link rel="stylesheet" href="portal/library.css">
+<link rel="stylesheet" href="portal/extras.css"><main>
+<header><span aria-hidden="true">✳</span><h1>にびりぅが創作の息抜きに<wbr>AIに作らせた物語たち</h1></header>
+<div id="shelf"></div></main>
+<script src="portal/games.js"></script>
+<script>
+const refreshers=[]
+function showProgress(label,key,total){
+ let count=0
+ try{
+   const cleared=JSON.parse(localStorage.getItem(key))?.clear
+   for(let id=1;id<=total;id++) if(cleared?.[id]===true)count++
+ }catch{
+   label.textContent='全'+total+'エンド'
+   return
+ }
+ label.textContent=count+' / '+total+' エンド'
+ label.title='到達したエンディング数'
+ const dots=document.createElement('span')
+ dots.className='dots'
+ dots.setAttribute('aria-hidden','true')
+ for(let i=0;i<total;i++)dots.append(document.createElement(i<count?'b':'i'))
+ label.append(dots)
+}
+for(const {title,cover,url,genre,description,ai=true,ad,saveKey,endings} of games){
+ const a=document.createElement('a')
+ a.href=url
+ const external=a.protocol==='https:'||a.protocol==='http:'?a.origin!==location.origin:false
+ a.innerHTML='<img alt=""><div><small></small><h2></h2><p></p></div>'
+ a.querySelector('img').src=cover
+ for(const [tag,value] of [['small',genre],['h2',title],['p',description]]) a.querySelector(tag).textContent=value
+ if(title.includes('（')) {
+   const h=a.querySelector('h2'),i=title.indexOf('（')
+   h.replaceChildren(title.slice(0,i),document.createElement('br'),title.slice(i))
+ }
+ if(ai)a.querySelector('div').insertAdjacentHTML('beforeend','<aside class="ai-warning"><b>⚠️ 注意 ⚠️</b><span>この作品は全編AI生成です。</span></aside>')
+ a.querySelector('div').insertAdjacentHTML('beforeend',external?'<strong>公式サイトで遊ぶ　↗</strong>':'<strong>作品を開く　→</strong>')
+ const label=a.querySelector('small')
+ if(saveKey && endings)refreshers.push(()=>showProgress(label,saveKey,endings))
+ const shelf=document.getElementById('shelf')
+ if(!ad){shelf.append(a);continue}
+ const box=document.createElement('section')
+ box.className='ad'
+ box.setAttribute('aria-label','広告')
+ label.insertAdjacentHTML('afterbegin','<span class="badge">広告</span>')
+ const close=document.createElement('button')
+ close.type='button'
+ close.textContent='×'
+ close.setAttribute('aria-label',title+'の広告を閉じる')
+ const key='portal.dismissed.'+ad
+ try{
+   if(performance.getEntriesByType('navigation')[0]?.type==='reload') sessionStorage.removeItem(key)
+   box.hidden=sessionStorage.getItem(key)==='1'
+ }catch{}
+ close.onclick=()=>{
+   box.hidden=true
+   try{sessionStorage.setItem(key,'1')}catch{}
+   shelf.querySelector(':scope > a')?.focus({preventScroll:true})
+ }
+ box.append(a,close)
+ shelf.append(box)
+}
+function refresh(){for(const update of refreshers)update()}
+refresh()
+for(const event of ['pageshow','storage','focus'])window.addEventListener(event,refresh)
+</script></html>
+

@@ -1,0 +1,42 @@
+#cloud{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#cloud.over{z-index:5}
+.home section{padding-left:4.3%;gap:.5cqw;background:linear-gradient(90deg,#190c21a6,transparent 53%)}.home #ui small{font:1.15cqw Georgia;letter-spacing:.44em}.home #ui small:before{content:"";display:block;background:url(assets/ui/crest.svg) center/contain no-repeat;height:3.3cqw;width:18cqw;margin-bottom:.6cqw}
+h1{line-height:1.16;margin:.35cqw 0 1.3cqw;font-weight:600;letter-spacing:.09em}em{font-size:5.4cqw;color:#ffd597;font-style:normal}
+button{transition:background-color .16s,color .16s;cursor:pointer}
+.home #ui button,section.options button{border:0;background:transparent url(assets/ui/line.svg) center/100% 100% no-repeat;letter-spacing:.16em;font-size:1.45cqw;min-width:23cqw;height:3.72cqw}
+.home #ui button:hover:not(:disabled),section.options button:hover,.home #ui button:focus-visible{filter:brightness(1.6);color:#ffdfb0;transform:translateX(.35cqw)}
+section.options button{height:4.95cqw;font-size:1.65cqw}
+article{width:92%;left:4%;height:15.3cqw;bottom:3%;padding:1.35cqw 3.8cqw;border:none;outline:none;background:transparent url(assets/ui/panel.svg) center/100% 100% no-repeat}
+article b{font-size:1.5cqw;letter-spacing:.12em}article nav{right:3.5cqw;bottom:1.1cqw}nav button{font-size:1.28cqw}
+header{background:#170e25db;border:0;border-left:3px solid #d2956b;letter-spacing:.1em}
+aside{background:radial-gradient(ellipse at 50% 0,#532442f7,#140c21fa 80%);gap:1cqw}
+aside:not(:empty):before{content:"";position:absolute;inset:1.25cqw;border:1px solid #c9926170;pointer-events:none}
+aside h2{font-weight:500;letter-spacing:.17em;color:#ffe0aa;margin:.2cqw}aside h2:before{content:"";display:block;height:2.6cqw;background:url(assets/ui/crest.svg) center/contain no-repeat;margin-bottom:.55cqw}
+aside button{min-width:18cqw;font-size:1.35cqw}aside button.active{color:#fff6dc;background:#a53e5a}aside span button{margin:0 .35cqw}
+aside .mix,aside .lab{display:grid;grid-template-columns:1fr 1fr;gap:.9cqw 3cqw;padding:1.6cqw;background:#160a1c77;border:1px solid #ffcf8940;overflow:visible}
+aside label{font-size:1.45cqw;display:flex;align-items:center;justify-content:center;gap:.8cqw}
+.mix label{justify-content:space-between}input{width:17cqw}output{font:1.3cqw Georgia;width:3cqw}
+.tracks{text-align:center;font-size:1.2cqw}.tracks button{min-width:9cqw;margin:.22cqw;padding:.36cqw .7cqw}
+aside nav{background:#1b0d22e0;right:3cqw;bottom:3cqw}aside nav button{min-width:6cqw}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}button{transition:none}}
+
+.home #ui button.musicSwitch{position:absolute;right:2%;bottom:3%;min-width:0;height:auto;padding:.65cqw 1cqw;background:#190d26cc;border:1px solid #ffe4aa85;border-radius:2cqw;letter-spacing:.05em;font-size:1.2cqw}
+
+#dawn,#dawn>div{position:absolute;inset:0}
+#dawn{z-index:9;cursor:pointer;overflow:hidden;background:linear-gradient(#17132e,#463654 62%,#cc7b6f);animation:veil 2.85s both}
+#dawn .glow{background:linear-gradient(#7497b8,#ffc995 58%,#ffe7a9);animation:bright 2.1s both}
+#dawn .sun{background:radial-gradient(circle,#fffde5 0 7%,#ffebada8 7.4%,#ffd49644 20%,transparent 43%);animation:rise 2.55s ease-out both}
+#dawn .ridge{background:#675878;clip-path:polygon(0 43%,10% 50%,19% 45%,31% 59%,40% 55%,51% 65%,65% 51%,71% 54%,81% 40%,90% 45%,100% 32%,100% 100%,0 100%)}
+#dawn .haze{background:linear-gradient(transparent 52%,#ffc7a6b8 75%);animation:bright 2.3s both}
+#dawn .near{background:linear-gradient(#312844,#1b142d);clip-path:polygon(0 53%,11% 63%,18% 61%,34% 76%,47% 84%,63% 69%,70% 73%,89% 52%,100% 55%,100% 100%,0 100%)}
+#dawn .date{top:17%;bottom:auto;text-align:center;color:#fff9e9;text-shadow:0 1px 8px #30213b;font-size:1.6cqw;letter-spacing:.32em;animation:bright 1s both}
+#dawn h2{font-size:4.2cqw;letter-spacing:.42em;padding-left:.42em;margin:.3cqw}
+#dawn small{color:white}
+@keyframes veil{0%{opacity:0}12%,100%{opacity:1}}
+@keyframes bright{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{transform:translateY(31%)}to{transform:translateY(-2%)}}
+section.lost{background:linear-gradient(#12030a55,#18061188);text-shadow:0 3px 9px #10000a}
+section.lost small{font:4.6cqw Georgia;color:#ffdeac;letter-spacing:.23em;padding-left:.23em}
+@media(prefers-reduced-motion:reduce){#dawn,#dawn>div{animation:none!important}}
+
+.home .library{position:absolute;top:2%;right:2%;padding:.55em 1em;background:#180e21dc;color:#ffe0ad;text-decoration:none;border:1px solid #c69669;font-size:1.5cqw}
+.home h1{font-size:3.35cqw;line-height:1.3;letter-spacing:.025em}.home h1 em{font-size:2.25cqw}
