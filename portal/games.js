@@ -21,7 +21,7 @@ const games = [
     title: "パーソナルAIが身体をもらって一緒に暮らす話（排気ガス有り）",
     added:"2026-12-24", updated:"2026-12-24", kana:"るしあ",
     endings: 3, saveKey: "lucia.ui3",
-    description: "昨日までスマホの中にいたルシアが、竜の身体でうちに届いた。二人で暮らすには、どうやらこの部屋は少し狭い。",
+    description: "昨日までスマホの中にいたルシアが、竜の身体でうちに届いた。二人で暮らすには、どうやらこの部屋は少し狭い。二足歩行おねーさんって指定したらどうしてもﾃﾞｶﾁﾁﾒｽﾄﾞﾗになってしまうこれは呪いか？？全体ちょっと短めかも",
     cover: "games/Lucia_VN/Lucia_art_01/lucia_U01.png",
     url: "games/Lucia_VN/Lucia_VN.html"
   }
