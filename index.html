@@ -2,9 +2,9 @@
 <html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>にびりぅが創作の息抜きにAIに作らせた物語たち</title>
 <link rel="stylesheet" href="portal/library.css">
-<link rel="stylesheet" href="portal/extras.css"><main>
+<link rel="stylesheet" href="portal/extras.css"><style>.ordering{display:flex;justify-content:flex-end;align-items:center;gap:10px;font-size:14px;color:#425b5a}.ordering select{font:inherit;color:#156653;background:white;border:1px solid #b6d2cd;border-radius:9px;padding:9px;max-width:72%}</style><main>
 <header><span aria-hidden="true">✳</span><h1>にびりぅが創作の息抜きに<wbr>AIに作らせた物語たち</h1></header>
-<div id="shelf"></div></main>
+<div id="shelf"><label class="ordering">並び替え<select id="order"><option value="added">追加日順（新しい順）</option><option value="updated">更新日順（新しい順）</option><option value="kana">ヒロイン名（五十音順）</option></select></label></div></main>
 <script src="portal/games.js"></script>
 <script>
 const refreshers=[]
@@ -25,7 +25,8 @@ function showProgress(label,key,total){
  for(let i=0;i<total;i++)dots.append(document.createElement(i<count?'b':'i'))
  label.append(dots)
 }
-for(const {title,cover,url,genre,description,ai=true,ad,saveKey,endings} of games){
+const cards=[]
+for(const {added,updated,kana,title,cover,url,genre,description,ai=true,ad,saveKey,endings} of games){
  const a=document.createElement('a')
  a.href=url
  const external=a.protocol==='https:'||a.protocol==='http:'?a.origin!==location.origin:false
@@ -41,7 +42,7 @@ for(const {title,cover,url,genre,description,ai=true,ad,saveKey,endings} of game
  const label=a.querySelector('small')
  if(saveKey && endings)refreshers.push(()=>showProgress(label,saveKey,endings))
  const shelf=document.getElementById('shelf')
- if(!ad){shelf.append(a);continue}
+ if(!ad){cards.push({a,added,updated,kana});continue}
  const box=document.createElement('section')
  box.className='ad'
  box.setAttribute('aria-label','広告')
@@ -61,8 +62,18 @@ for(const {title,cover,url,genre,description,ai=true,ad,saveKey,endings} of game
    shelf.querySelector(':scope > a')?.focus({preventScroll:true})
  }
  box.append(a,close)
- shelf.append(box)
+ shelf.prepend(box)
 }
+const order=document.querySelector('#order')
+function sortCards(){
+ const key=order.value
+ cards.sort((a,b)=>key==='kana'?a.kana.localeCompare(b.kana,'ja'):b[key].localeCompare(a[key])||b.added.localeCompare(a.added))
+ document.querySelector('#shelf').append(...cards.map(c=>c.a))
+}
+try{order.value=localStorage.getItem('portal.sort')||'added'}catch{}
+if(!order.value)order.value='added'
+order.onchange=()=>{sortCards();try{localStorage.setItem('portal.sort',order.value)}catch{}}
+sortCards()
 function refresh(){for(const update of refreshers)update()}
 refresh()
 for(const event of ['pageshow','storage','focus'])window.addEventListener(event,refresh)
