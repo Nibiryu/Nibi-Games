@@ -302,7 +302,7 @@ function viewCG(i,j=0){
 }
 function home(){replaying=false;showHaze(false);
  resetGas();prev='';stop();closeBox();playing=false;ui.hidden=false;main.className='home';showArt('T');mixScene(null)
- ui.innerHTML='<section><a class="library" href="../../index.html">← 作品一覧</a><small>F I L N E A</small><h1>白銀の孤龍と<br>最後の生存者</h1>'+btn('はじめから','start()')+btn('つづきから','loadSlot(0)',!data.slots[0])+btn('ロード','slots(false)')+btn('結末と回想','gallery()')+btn('設定・操作','settings()')+'<div class="note">遭難・死別・束縛・捕食・放屁の描写を含みます</div><div class="musicHint">画面をクリックで音楽を再生</div></section>'
+ ui.innerHTML='<section><a class="library" href="../../index.html">← 作品一覧</a><small>F I L N E A</small><h1 style="font-size:2.48cqw;line-height:1.18">極地で遭難して氷龍に<br>助けてもらうお話<br><em style="font-size:.72em;font-style:normal">（おなら有り）</em></h1>'+btn('はじめから','start()')+btn('つづきから','loadSlot(0)',!data.slots[0])+btn('ロード','slots(false)')+btn('結末と回想','gallery()')+btn('設定・操作','settings()')+'<div class="note">遭難・死別・束縛・捕食・放屁の描写を含みます</div><div class="musicHint">画面をクリックで音楽を再生</div></section>'
 }
 function start(s={path:[],pos:0}){replaying=false;
  resetGas();prev='';stop();closeBox();playing=true;main.className='';path=s.path.slice();pos=s.pos;frames=timeline();if(s.v===7||s.v===8){const anchor=frames.filter(f=>s.v===7?!f.extra:f.extra!==9)[s.pos];pos=anchor?frames.indexOf(anchor):0}draw(false)

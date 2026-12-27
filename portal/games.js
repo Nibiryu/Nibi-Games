@@ -26,7 +26,7 @@ const games = [
     url: "games/Lucia_VN/Lucia_VN.html"
   },
   {
-    title: "白銀の孤龍と最後の生存者",
+    title: "極地で遭難して氷龍に助けてもらうお話（おなら有り）",
     added:"2026-12-25", updated:"2026-12-27", kana:"ふぃるねあ",
     endings: 6, saveKey: "filnea.v1",
     endingIds: ["D+", "D-", "A+", "A-", "I+", "I-"],
