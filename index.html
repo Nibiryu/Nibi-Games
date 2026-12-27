@@ -5,14 +5,15 @@
 <link rel="stylesheet" href="portal/extras.css"><style>.ordering{display:flex;justify-content:flex-end;align-items:center;gap:10px;font-size:14px;color:#425b5a}.ordering select{font:inherit;color:#156653;background:white;border:1px solid #b6d2cd;border-radius:9px;padding:9px;max-width:72%}</style><main>
 <header><span aria-hidden="true">✳</span><h1>にびりぅが創作の息抜きに<wbr>AIに作らせた物語たち</h1></header>
 <div id="shelf"><label class="ordering">並び替え<select id="order"><option value="added">追加日順（新しい順）</option><option value="updated">更新日順（新しい順）</option><option value="kana">ヒロイン名（五十音順）</option></select></label></div></main>
-<script src="portal/games.js"></script>
+<script src="portal/games.js?v=20261225"></script>
 <script>
 const refreshers=[]
-function showProgress(label,key,total){
+function showProgress(label,key,total,endingIds){
  let count=0
  try{
    const cleared=JSON.parse(localStorage.getItem(key))?.clear
-   for(let id=1;id<=total;id++) if(cleared?.[id]===true)count++
+   const ids=endingIds??Array.from({length:total},(_,i)=>i+1)
+   for(const id of ids) if(cleared?.[id]===true)count++
  }catch{
    label.textContent='全'+total+'エンド'
    return
@@ -26,7 +27,7 @@ function showProgress(label,key,total){
  label.append(dots)
 }
 const cards=[]
-for(const {added,updated,kana,title,cover,url,genre,description,ai=true,ad,saveKey,endings} of games){
+for(const {added,updated,kana,title,cover,url,genre,description,ai=true,ad,saveKey,endings,endingIds} of games){
  const a=document.createElement('a')
  a.href=url
  const external=a.protocol==='https:'||a.protocol==='http:'?a.origin!==location.origin:false
@@ -40,7 +41,7 @@ for(const {added,updated,kana,title,cover,url,genre,description,ai=true,ad,saveK
  if(ai)a.querySelector('div').insertAdjacentHTML('beforeend','<aside class="ai-warning"><b>⚠️ 注意 ⚠️</b><span>この作品は全編AI生成です。</span></aside>')
  a.querySelector('div').insertAdjacentHTML('beforeend',external?'<strong>公式サイトで遊ぶ　↗</strong>':'<strong>作品を開く　→</strong>')
  const label=a.querySelector('small')
- if(saveKey && endings)refreshers.push(()=>showProgress(label,saveKey,endings))
+ if(saveKey && endings)refreshers.push(()=>showProgress(label,saveKey,endings,endingIds))
  const shelf=document.getElementById('shelf')
  if(!ad){cards.push({a,added,updated,kana});continue}
  const box=document.createElement('section')

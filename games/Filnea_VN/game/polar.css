@@ -1,0 +1,60 @@
+body{background:#030c19}#ui[hidden]{display:none}
+.home section{padding-left:6%;gap:.67cqw;background:linear-gradient(90deg,#041226da,#09182a79 32%,transparent 62%)}
+.home h1{font-size:3.55cqw;letter-spacing:.08em;line-height:1.32;margin:.25cqw 0 .85cqw;text-shadow:0 .15cqw .8cqw #031128}
+.home #ui small:before,aside h2:before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 42'%3E%3Cg stroke='%23adf3ff' fill='none'%3E%3Cpath d='M0 21H71L90 2 109 21H180M45 21L74 25 90 40 106 25 135 21M90 1V41M78 9L102 33M78 33L102 9M68 21H112M84 7L90 13 96 7M84 35L90 29 96 35'/%3E%3Cpath fill='%23fff' d='M90 15L94 21 90 27 86 21Z'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.note{font:1cqw sans-serif;margin-top:.6cqw;text-shadow:0 1px 3px black}
+button,aside nav,.home .library{background-color:#081e33ed}aside button.active{background:#27607e}
+aside select{font-size:1.25cqw;padding:.22cqw;background:#112c40;color:white}
+aside div{font-size:1.48cqw}article p{line-height:1.31}
+.finish{background:linear-gradient(90deg,#031325c4,#04152a75,#031325c4);text-shadow:0 1px 8px black;animation:veilIn 1.4s}
+.finish small{font-size:1.9cqw}.finish h2{font-size:3.4cqw;letter-spacing:.16em;margin-bottom:2cqw}
+figure img{animation:none}figure img.actor{filter:drop-shadow(0 .4cqw .6cqw #06173466)}
+@media(prefers-reduced-motion:no-preference){figure .scene{animation:arrive .28s}@keyframes arrive{from{opacity:.62}}}
+.musicHint{position:absolute;right:2%;bottom:3%;padding:.45em .9em;background:#071b30c9;font:1.15cqw sans-serif;border-radius:1em}body.soundOn .musicHint{display:none}
+
+/* Observation notebook */
+.journal,.passage{position:absolute;inset:0;display:grid;place-items:center;cursor:pointer}
+.journal{padding-bottom:5cqw;background:#08172587;backdrop-filter:blur(4px)}
+.leaf{position:relative;transform:rotate(-1.25deg);width:66cqw;padding:2.5cqw 4cqw 2cqw 6cqw;color:#23364a;text-shadow:none;
+background:linear-gradient(90deg,transparent 4.6cqw,#b15e5d75 4.62cqw 4.72cqw,transparent 4.75cqw),linear-gradient(105deg,#e0d8bc,#fffdf0 18%,#f1ebd6);
+box-shadow:.28cqw .32cqw #cec7b4,.46cqw .67cqw #f4efde,.68cqw .95cqw #324b5a,1cqw 1.8cqw 3cqw #020e1d99;animation:openLeaf .6s both}
+.leaf:before{content:"";position:absolute;inset:0 auto 0 -.95cqw;width:3.4cqw;background:repeating-linear-gradient(0deg,transparent 0 1.6cqw,#23333d 1.61cqw,#c0c8c6 1.85cqw,#49545b 2.07cqw,transparent 2.15cqw 3.5cqw)}
+.leaf small,.leaf footer{display:flex;justify-content:space-between;font:1.25cqw/2 "Yu Gothic",sans-serif;letter-spacing:.12em;color:#536472;border-bottom:1px solid #68869a}
+.leaf h2{font:600 2.65cqw/1.45 "Yu Mincho",serif;letter-spacing:.09em;margin:1.65cqw 0 .7cqw}
+.leaf b{display:inline-block;font:600 1.38cqw "Yu Mincho",serif;letter-spacing:.12em;color:#8a463c;border-bottom:.15cqw solid #b9715c;padding:.3cqw 0}
+.leaf p{font:1.77cqw/3.75cqw "Yu Mincho",serif;margin:1.2cqw 0 .8cqw;min-height:11.25cqw;background:repeating-linear-gradient(transparent 0 3.64cqw,#7e99a773 3.65cqw 3.75cqw)}
+.leaf footer{justify-content:flex-end;border:0}
+@keyframes openLeaf{from{opacity:0;transform:perspective(95cqw) rotateY(-26deg) translateX(4cqw)}}
+/* Time passing */
+.passage{z-index:8;background:#07131f;color:#f0f6ff;font:2.35cqw "Yu Mincho",serif;letter-spacing:.35em;animation:coverTime var(--duration) both}
+.passage.night{background:radial-gradient(ellipse at 60% 120%,#364d71,#10243c 52%,#070e1f)}
+.passage.days{background:linear-gradient(145deg,#14263b,#436376)}
+.passage.dusk{background:linear-gradient(#18223e,#674860 67%,#d58b68)}
+.passage.morning,.passage.spring{color:#273b53;background:linear-gradient(#90b6d8,#ffe8c6 70%,#fffdf1)}
+.passage.spring{background:linear-gradient(#90cfdf,#eaf5ed 64%,#fff6d5)}
+.passage:is(.morning,.spring,.dusk):before{content:"";position:absolute;width:5cqw;height:5cqw;top:68%;background:#fffcde;border-radius:50%;box-shadow:0 0 5cqw 2cqw #ffefbc;animation:sunMove var(--duration) both}
+.passage.dusk:before{animation-direction:reverse}
+
+.passage.polar.morning{background:linear-gradient(#132745,#4e7391 50%,#acbeca 75%,#f3d6be);color:#fff}
+.passage.polar.dusk{background:linear-gradient(#10182f,#453b60 55%,#ad766e)}
+.passage.polar:before{display:none}
+.passage:not(.fade):after{content:"";position:absolute;inset:0;clip-path:polygon(0 71%,7% 80%,11% 78%,18% 85%,23% 81%,34% 88%,43% 84%,52% 89%,63% 83%,69% 85%,79% 74%,83% 78%,91% 67%,100% 75%,100% 100%,0 100%);background:linear-gradient(170deg,#abc8d5 68%,#34516e 87%,#111f34);opacity:.7}
+.passage.night:after{opacity:.33}
+.passage.polar.morning,.passage.polar.dusk{background-size:100% 118%;animation:coverTime var(--duration) both,glimmer var(--duration) both}
+.passage.polar.dusk{animation-direction:normal,reverse}
+.passage.reveal,.passage.polar.reveal{pointer-events:none;animation:unveil .34s both}
+@keyframes glimmer{to{background-position:0 100%}}
+@keyframes coverTime{from{opacity:0}35%,100%{opacity:1}}
+@keyframes sunMove{from{transform:translateY(25cqw)}to{transform:translateY(0)}}
+@keyframes unveil{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.leaf{animation:none}}
+
+/* Clear stray low-alpha matte before casting a shadow. */
+figure .actor{filter:url(#cleanEdge) drop-shadow(0 .35cqw .7cqw #210a2870)}
+
+/* Frame the taller ending illustrations inside the widescreen stage. */
+figure .scene[alt="C22A"]{object-position:50% 28%}
+figure .scene[alt="C23A"],figure .scene[alt="C26A"]{object-position:50% 12%}
+figure .scene[alt="C25C"],figure .scene[alt="C25D"]{object-position:50% 40%}
+figure .scene[alt="C20C"]{object-position:50% 20%}
+figure .scene[alt="C27A"]{object-position:50% 100%}

@@ -54,28 +54,3 @@ function art(r){
  }}
  if(!timer)sound.scene(...music(r))
 }
-const sets=[['一瞬','居間・二夜目'],['短い二連','梨の木'],['ひと息','星空'],['三連','居間・初夜'],['膨らむ低音','窓辺'],['長い連発','宝物庫']]
-function setOption(k,v){data[k]=v;apply()}
-function slider(k,label,max=100,min=0,step=1){return '<label>'+label+'<input aria-label="'+label+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+data[k]+'" oninput="setOption(&quot;'+k+'&quot;,+this.value);this.nextElementSibling.textContent=this.value"><output>'+data[k]+'</output></label>'}
-function modes(){return '<span class="modes">'+[['deep','重厚'],['cute','コミカル'],['off','消音']].map(([k,l])=>'<button class="'+(data.mode===k?'active':'')+'" onclick="switchMode(&quot;'+k+'&quot;)">'+l+'</button>').join('')+'</span>'}
-function samples(){return sets.map(([,s],j)=>{let i=j+1,c=clip(i);return btn(s+'　'+(data.mode==='off'?'煙のみ':c.name)+'　'+c.len.toFixed(2)+' 秒','burst('+i+',true)')}).join('')}
-function switchMode(k){sound.clear('gas');clearSmoke();setOption('mode',k);q('.modes').outerHTML=modes();if(q('.lab'))q('.lab').innerHTML=samples()}
-function settings(){
- box('設定','<div class="mix">'+[['master','全体'],['bgm','音楽'],['env','環境音'],['fx','演出音'],['ui','操作音'],['gas','オナラ音'],['smoke','煙の濃さ']].map(([k,l])=>slider(k,l)).join('')+slider('size','文字サイズ',2.1,1.45,.05)+'</div>'+modes()+'<small>煙は 0 で非表示　／　'+(stored?'このブラウザに保存':'一時保存のみ')+'</small>'+btn('音と煙を試す','studio()')+btn('操作方法','help()'))
-}
-function help(){box('操作方法','<div>クリック・Enter・→　次へ　／　←　戻る<br>数字キー　選択　／　H　表示切替　／　Esc　閉じる<br>既読送りは未読と選択で止まります。自動保存は「つづきから」で再開できます。<br>一部の結末には捕食を暗示する描写があります。</div>')}
-let audition=false
-function studio(){
- box('音の試聴室',modes()+'<div class="lab">'+samples()+'</div>'+slider('smoke','煙の濃さ')+'<span>'+btn('音楽・環境音・効果音','jukebox()')+btn('停止','silence()')+'</span>'+btn('設定へ','settings()'))
- audition=true;sound.scene(null,null)
-}
-function silence(){clearSmoke();sound.clear();sound.scene(null,null)}
-function sample(k){silence();if(k.startsWith('bgm')||k.startsWith('env'))sound.loop(k.slice(0,3),k);else sound.play(k)}
-function jukebox(){
- let list=''
- for(let [name,prefix,items] of [['音楽','bgm_',trackNames],['環境音','env_',envNames],['演出音','',namesSE],['操作音','',{move:'移動',accept:'決定',cancel:'取消',page:'送り',load:'読込',save:'保存',finish:'完結'}]]){
- list+='<b>'+name+'</b><br>'+Object.entries(items).map(([k,v])=>btn(v,'sample(&quot;'+prefix+k+'&quot;)')).join('')+'<br>'}
- box('サウンド一覧','<div class="tracks">'+list+'</div><span>'+btn('停止','silence()')+btn('試聴室へ','studio()')+'</span>')
- audition=true;silence()
-}
-
