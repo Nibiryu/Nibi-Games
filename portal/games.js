@@ -41,7 +41,7 @@ const games = [
     "kana": "にびりぅ",
     "genre": "お正月特別編 ／ 約２分",
     "description": "「一生忘れられない初日の出、見たくない？」元旦の朝、にびりぅと海の見える丘で待ち合わせ。風下に立つときはご注意を。",
-    "cover": "games/NewYear/cover.svg",
+    "cover": "games/NewYear/art/250910.png",
     "url": "games/NewYear/index.html"
   }
 ]
