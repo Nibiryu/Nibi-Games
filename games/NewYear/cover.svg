@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 720" width="1280" height="720">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f9ccaa"/><stop offset=".55" stop-color="#fff3cf"/><stop offset="1" stop-color="#ffc669"/></linearGradient>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#77a6ad"/><stop offset="1" stop-color="#133850"/></linearGradient>
+<pattern id="wave" width="84" height="42" patternUnits="userSpaceOnUse"><g stroke="#fce6b5" fill="none" opacity=".32" stroke-width="1.8"><path id="w" d="M0 42a42 42 0 0 1 84 0M7 42a35 35 0 0 1 70 0M14 42a28 28 0 0 1 56 0M21 42a21 21 0 0 1 42 0M28 42a14 14 0 0 1 28 0M35 42a7 7 0 0 1 14 0"/></g></pattern>
+<g id="ume"><path fill="currentColor" d="M0-19C-32-64-62-1-19-6C-67 4-21 60-11 16C-15 64 55 36 11 16C58 40 60-26 19-6C58-32 4-64 0-19Z"/><circle r="11" fill="#e9ab48"/><circle r="5" fill="#ffefbd"/></g>
+<g id="cloud" fill="#fff7dc"><rect width="274" height="14" rx="7"/><rect y="13" x="78" width="238" height="17" rx="8"/><rect y="29" x="24" width="195" height="12" rx="6"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h1280v720H0z"/>
+<g fill="#fff8dc" opacity=".26"><path d="M885 440l-82 -1250h164Z" transform="rotate(0 885 440)"/><path d="M885 440l-82 -1250h164Z" transform="rotate(18 885 440)"/><path d="M885 440l-82 -1250h164Z" transform="rotate(36 885 440)"/><path d="M885 440l-82 -1250h164Z" transform="rotate(54 885 440)"/><path d="M885 440l-82 -1250h164Z" transform="rotate(72 885 440)"/><path d="M885 440l-82 -1250h164Z" transform="rotate(90 885 440)"/><path d="M885 440l-82 -1250h164Z" transform="rotate(108 885 440)"/><path d="M885 440l-82 -1250h164Z" transform="rotate(126 885 440)"/><path d="M885 440l-82 -1250h164Z" transform="rotate(144 885 440)"/><path d="M885 440l-82 -1250h164Z" transform="rotate(162 885 440)"/><path d="M885 440l-82 -1250h164Z" transform="rotate(180 885 440)"/><path d="M885 440l-82 -1250h164Z" transform="rotate(198 885 440)"/><path d="M885 440l-82 -1250h164Z" transform="rotate(216 885 440)"/><path d="M885 440l-82 -1250h164Z" transform="rotate(234 885 440)"/><path d="M885 440l-82 -1250h164Z" transform="rotate(252 885 440)"/><path d="M885 440l-82 -1250h164Z" transform="rotate(270 885 440)"/><path d="M885 440l-82 -1250h164Z" transform="rotate(288 885 440)"/><path d="M885 440l-82 -1250h164Z" transform="rotate(306 885 440)"/><path d="M885 440l-82 -1250h164Z" transform="rotate(324 885 440)"/><path d="M885 440l-82 -1250h164Z" transform="rotate(342 885 440)"/></g>
+<circle cx="885" cy="343" r="152" fill="#dd4732"/>
+<use xlink:href="#cloud" x="970" y="285"/><use xlink:href="#cloud" x="65" y="215"/>
+<path fill="#6991a2" d="M0 444Q245 396 468 224L531 210Q697 364 962 451Z"/>
+<path fill="#305675" d="M0 444Q223 427 488 236L402 352 511 271 474 340 544 277Q625 402 832 445Z"/>
+<path fill="#fff8e6" d="M312 333Q405 283 468 224L531 210 657 311 569 274 586 310 529 267 499 287 501 261 438 301 453 277Z"/>
+<path fill="#374f66" d="M0 353l106 11 98 37 83-5 81 43h520l120-22 138-61 134-17v132H0Z"/>
+<path fill="url(#sea)" d="M0 443h1280v277H0Z"/>
+<path fill="#ffe29a" d="M623 446h490l-291 14 198 7-160 11 99 9-169 11 123 9-78 10 117 16-190 8 136-13-106-11 52-12-118-7 148-15-115-10 77-6Z"/>
+<path fill="#163549" d="M0 506Q320 482 640 573T1280 490V720H0Z"/>
+<path fill="url(#wave)" d="M0 506Q320 482 640 573T1280 490V720H0Z"/>
+<g fill="#572834"><path d="M1280 5L1226 67 1137 104 1038 94 945 121 1040 103 1089 113 998 203 932 222 1002 209 1112 116 1177 106 1280 61Z"/><path d="M1188 89L1166 176 1119 241 1175 183 1208 82Z"/></g>
+<g color="#be3033"><use xlink:href="#ume" x="1141" y="103"/><use xlink:href="#ume" transform="translate(1011 197) scale(.69)"/><use xlink:href="#ume" transform="translate(1202 66) scale(.6)"/></g>
+<g color="#fffbe8"><use xlink:href="#ume" transform="translate(1080 113) scale(.73)"/><use xlink:href="#ume" transform="translate(1173 179) scale(.78)"/></g>
+<path d="M718 126q23-4 35 16 10-25 35-26-25 10-34 39-12-21-36-29M650 176q18-2 26 10 10-15 26-14-15 6-25 23-13-14-27-19" fill="#46384a"/>
+<path fill="#fff6df" stroke="#af7b3c" stroke-width="4" d="M76 0H415V595L246 674 76 595Z"/>
+<g text-anchor="middle" font-family="Yu Mincho,serif" font-weight="bold"><text x="246" y="111" font-size="41" fill="#ac3330">にびりぅと</text><text x="245" y="224" font-size="81" fill="#2e3444">初日の</text><text x="248" y="414" font-size="194" fill="#b32929">出</text><text x="246" y="534" font-size="36" fill="#443644">お正月特別編</text><text x="931" y="647" font-size="50" fill="#ffedb6" letter-spacing="8">謹賀新年</text></g>
+</svg>

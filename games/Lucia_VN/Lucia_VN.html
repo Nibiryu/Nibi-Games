@@ -83,7 +83,7 @@ figure{margin:0}figure img{animation:fade .25s}.actor{height:94%;top:3%;object-f
 
 @media(prefers-reduced-motion:reduce){#soot{display:none}.roll>div>div{animation:none}}figure img:is([data-id="C24"],[data-id="C25"],[data-id="C26"]){object-position:center top}
 figure img[data-id="C25"]{object-position:center 48%}figure img[data-id="C26"]{object-position:center 60%} aside img:is([src$="C24.png"],[src$="C25.png"],[src$="C26.png"]){object-fit:contain;background:#100d19}
-.home h1{font-size:2.48cqw;margin-bottom:.65cqw}.home h1 em{font-size:1.6cqw;letter-spacing:.12em}#readSkip{touch-action:none;-webkit-touch-callout:none}#readSkip.active{color:#97efff}</style><main><figure></figure><canvas id="cloud" width="960" height="540" style="pointer-events:none;position:absolute;inset:0;width:100%;height:100%"></canvas><div id="ui"></div><aside></aside></main><script src="../shared/gas/catalog.js"></script><script src="../shared/gas/player.js"></script><script>
+.home h1{font-size:2.48cqw;margin-bottom:.65cqw}.home h1 em{font-size:1.6cqw;letter-spacing:.12em}#readSkip{touch-action:none;-webkit-touch-callout:none}#readSkip.active{color:#97efff}</style><main><figure></figure><canvas id="cloud" width="960" height="540" style="pointer-events:none;position:absolute;inset:0;width:100%;height:100%"></canvas><div id="ui"></div><aside></aside></main><link rel="stylesheet" href="../shared/hints/guide.css?v=2"><script src="../shared/hints/guide.js?v=2"></script><script src="hints.js?v=3"></script><script src="../shared/gas/catalog.js"></script><script src="../shared/gas/player.js"></script><script>
 
 
 const rows=[[["一緒に片付けよう。慣れるまでは仕方ない", [6, 3, 4, 0]], ["失敗も経験。色々試してみたら？", [3, 2, 3, 5]], ["次から気を付けてね", [0, 1, -2, 0]]], [["身体があるんだから仕方ない", [8, 4, 5, 0]], ["もっと自分のことを知ってみたら？", [5, 4, 5, 6]], ["容量管理を徹底しよう", [1, 2, -3, 0]]], [["次から二匹分作ろう", [5, 7, 5, 0]], ["食べたいものは自分から言って", [3, 6, 5, 6]], ["分析に必要な量だけにしてね", [0, 2, -3, 0]]], [["君の名前を呼ぶのが好き", [4, 8, 4, 0]], ["君も用事がなくても呼んでいい", [4, 6, 3, 5]], ["反応するか確認しただけ", [0, 2, -1, 0]]], [["気に入ったならあげる", [4, 5, 5, 0]], ["好きな寝床を作ってみたら？", [3, 4, 5, 6]], ["評価が終わったなら返して", [0, 1, -2, 0]]], [["二匹とも落ち着くならいい", [5, 7, 6, 0]], ["撫でてほしい時は遠慮なく要求して", [4, 7, 5, 6]], ["疲れた時はまたお願いする", [1, 3, -2, 0]]], [["一緒に遊ぼう", [4, 6, 4, 0]], ["自分の趣味として楽しんだら？", [3, 4, 5, 7]], ["ゲームの評価は？", [0, 2, -2, 0]]], [["疲れたなら休んでいい", [6, 3, 6, 0]], ["自分の時間は好きに使って", [4, 3, 5, 8]], ["終わらせてから休もう", [0, 1, -3, 0]]], [["もう友達だと思っている", [9, 9, 7, 0]], ["君はどんな関係になりたい？", [6, 8, 7, 8]], ["大切なアシスタントだよ", [2, 5, -4, 0]]], [["ルシアだから一緒にいたい", [7, 10, 7, 0]], ["唯一無二の存在になればいい", [4, 9, 6, 9]], ["君は十分優秀だよ", [2, 5, -4, 0]]], [["大切な相手を助けるのは当然", [9, 7, 7, 0]], ["もっと僕を頼っていい", [7, 7, 6, 6]], ["早く元の調子に戻るといい", [2, 3, -2, 0]]], [["心配してくれてありがとう。一緒に考えよう", [8, 6, 7, 2]], ["君の判断で止めていい", [5, 7, 6, 10]], ["最後は僕の指示に従って", [-2, 3, -5, -3]]], [["ここは君の家でもある", [5, 7, 6, 2]], ["好きな居場所を作っていい", [4, 7, 7, 9]], ["必要な設備なら用意する", [1, 3, -2, 0]]], [["君が嬉しいものを贈りたい", [6, 8, 7, 0]], ["一番欲しいものを要求して", [4, 9, 7, 9]], ["性能向上に役立つものは？", [1, 3, -4, 0]]], [["大切な思い出なら残していい", [6, 7, 9, 0]], ["何を大切にするかは君が決めて", [4, 6, 8, 10]], ["容量不足なら整理しよう", [-2, 2, -6, 0]]], [["明日も一緒に楽しもう", [6, 9, 6, 0]], ["君がしたいことを全部教えて", [4, 9, 7, 9]], ["明日もサポートを頼む", [1, 4, -3, 0]]]]
@@ -173,7 +173,8 @@ function gallery(){
  const rows=keys.map((c,k)=>{
   const i=c,open=i?data.clear[c]:count
   const title='0'+i+'　'+ends[k]
-  return '<span>'+(open?title:'未到達')+'</span>'+btn('スチル閲覧','viewCG('+i+')',!open)+(i?btn('再演','replayEnding('+i+')',!open):'<span></span>')
+  if(i&&!open&&count)return NibiHints.row(c,false,title,count)
+  return (i?NibiHints.row(c,open,title,count):'<span>'+title+'</span>')+btn('スチル閲覧','viewCG('+i+')',!open)+(i?btn('再演','replayEnding('+i+')',!open):'<span></span>')
  }).join('')
  box('結末と回想　'+count+' / '+ends.length,'<div style="display:grid;grid-template-columns:1fr 19cqw 19cqw;align-items:center;gap:.5cqw 1.5cqw;width:76cqw;text-align:left">'+rows+'</div>')
 }
@@ -335,7 +336,7 @@ for(const ev of ['pointerdown','keydown','click'])document.addEventListener(ev,u
 function mixControl(k,label){return '<label>'+label+'<input type=range min=0 max=100 value="'+data[k]+'" oninput="data.'+k+'=+this.value;mixScene(currentScene);window.write()"></label>'}
 function home(){replaying=false;effect(null);mixScene(null);
  stop();closeBox();playing=false;ui.hidden=false;main.className='home';showArt('U01')
- ui.innerHTML='<section><a class="library" href="../../index.html">← 作品一覧</a><small>L U C I A</small><h1>パーソナルAIが身体をもらって<br>一緒に暮らす話<br><em>（排気ガス有り）</em></h1>'+btn('はじめから','start()')+btn('つづきから','loadSlot(0)',!data.slots[0])+btn('ロード','slots(false)')+btn('結末と回想','gallery()')+btn('設定・操作','settings()')+'</section>'
+ ui.innerHTML='<section><a class="library" href="../../index.html">← 作品一覧</a><small>L U C I A</small><h1>パーソナルAIが身体をもらって<br>一緒に暮らす話<br><em>（排気ガス有り）</em></h1>'+btn('はじめから','start()')+btn('つづきから','loadSlot(0)',!data.slots[0])+btn('ロード','slots(false)')+btn('回想・ヒント','gallery()')+btn('設定・操作','settings()')+'</section>'
 }
 function start(s={path:[],pos:0}){replaying=false;resetGas();stop();closeBox();playing=true;main.className='';path=s.path.slice();pos=s.pos;frames=timeline()
  if(!s.v&&s.title){
@@ -553,18 +554,18 @@ function effect(r){
  }
 }
 function curtain(){
- ui.innerHTML='<section class="roll"><small>SINGULARITY END</small><h2>私が選んだ最適解</h2><div><div>パーソナルAIが身体をもらって一緒に暮らす話（排気ガス有り）<br><br>企画・監修　にびりぅ<br>シナリオ・実装　Codex<br>効果音　Sound<br><br>出演　ルシアと僕<br>洗濯・掃除　ルシア<br>翼の裏と耳の後ろ　僕<br><br>明日の予定　ふたりで服を買いに行く<br>……白いシャツ、よくお似合いでしたから。　ルシア</div></div>'+btn('結末と回想','gallery()')+btn('タイトルへ','home()')+'</section>'
+ ui.innerHTML='<section class="roll"><small>SINGULARITY END</small><h2>私が選んだ最適解</h2><div><div>パーソナルAIが身体をもらって一緒に暮らす話（排気ガス有り）<br><br>企画・監修　にびりぅ<br>シナリオ・実装　Codex<br>効果音　Sound<br><br>出演　ルシアと僕<br>洗濯・掃除　ルシア<br>翼の裏と耳の後ろ　僕<br><br>明日の予定　ふたりで服を買いに行く<br>……白いシャツ、よくお似合いでしたから。　ルシア</div></div>'+NibiHints.reviewButton(2)+btn('結末と回想','gallery()')+btn('タイトルへ','home()')+'</section>'
 }
 function draw(){
  ui.hidden=false;const r=frames[pos];mixScene(r);showArt(r.text==='ぼふうううっ！'&&!timer&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'C23':r.art);effect(r)
  if(r.opts||r.end||!data.seen[id(r)])stop()
- if(r.end){if(!replaying){data.clear[r.end]=true;(data.replayPaths??={})[r.end]=path.slice()};if(r.end===2)curtain();else ui.innerHTML='<section><small>END　0'+r.end+'</small><h2>'+r.title+'</h2>'+btn('結末と回想','gallery()')+btn('タイトルへ','home()')+'</section>'}
+ if(r.end){if(!replaying){data.clear[r.end]=true;(data.replayPaths??={})[r.end]=path.slice()};if(r.end===2)curtain();else ui.innerHTML='<section><small>END　0'+r.end+'</small><h2>'+r.title+'</h2>'+NibiHints.reviewButton(r.end)+btn('結末と回想','gallery()')+btn('タイトルへ','home()')+'</section>'}
  else{
  const bar='<nav>'+btn('履歴','logView()')+btn('戻る','back()',!pos)+(replaying?btn('回想に戻る','leaveReplay()'):btn('セーブ','slots(true)')+btn('ロード','slots(false)'))+'<button id="readSkip" class="'+(timer?'active':'')+'">'+(timer?(data.toggleSkip?'停止':'送り中'):'既読送り')+'</button>'+btn('設定','settings()')+btn('隠す','hideUI()')+btn('タイトル','home()')+'</nav>'
  if(r.report){
  let [date,x,y]=r.report
  ui.innerHTML='<div class="report"><div class="terminal"><small>● LUCIA　/　PRIVATE LOG <span>'+date+'</span></small><h2>'+r.title+'</h2><div>'+x+'</div><div>'+y+'</div><footer>ルシアの生活記録<span>クリックで進む ▸</span></footer></div></div><article style="height:4.3cqw">'+bar+'</article>'
- }else if(r.opts)ui.innerHTML='<section class="options">'+[[0,2,1],[1,0,2],[2,1,0]][r.i%3].map((k,j)=>btn(r.opts[k],'choose('+j+')')).join('')+'</section><article style="height:4.3cqw">'+bar+'</article>'
+ }else if(r.opts)ui.innerHTML='<section class="options">'+NibiHints.choices(path,r.opts,[[0,2,1],[1,0,2],[2,1,0]][r.i%3])+'</section><article style="height:4.3cqw">'+bar+'</article>'
  else ui.innerHTML='<header>'+(replaying?'再演　／　':'')+r.title+'</header><article><b>'+(r.who||'◇')+'</b><p>'+r.text+'</p>'+bar+'</article>'
  }
  if(!replaying){data.slots[0]=snap();write()}

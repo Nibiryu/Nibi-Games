@@ -291,7 +291,8 @@ function gallery(){
  const rows=keys.map((c,k)=>{
   const i=k,open=i?data.clear[c]:count
   const title=i?tale.ends[c].title:'共通ルート'
-  return '<span>'+(open?title:'未到達')+'</span>'+btn('スチル閲覧','viewCG('+i+')',!open)+(i?btn('再演','replayEnding('+i+')',!open):'<span></span>')
+  if(i&&!open&&count)return NibiHints.row(c,false,title,count)
+  return (i?NibiHints.row(c,open,title,count):'<span>'+title+'</span>')+btn('スチル閲覧','viewCG('+i+')',!open)+(i?btn('再演','replayEnding('+i+')',!open):'<span></span>')
  }).join('')
  box('結末と回想　'+count+' / '+6,'<div style="display:grid;grid-template-columns:1fr 19cqw 19cqw;align-items:center;gap:.5cqw 1.5cqw;width:76cqw;text-align:left">'+rows+'</div>')
 }
@@ -302,7 +303,7 @@ function viewCG(i,j=0){
 }
 function home(){replaying=false;showHaze(false);
  resetGas();prev='';stop();closeBox();playing=false;ui.hidden=false;main.className='home';showArt('T');mixScene(null)
- ui.innerHTML='<section><a class="library" href="../../index.html">← 作品一覧</a><small>F I L N E A</small><h1 style="font-size:2.48cqw;line-height:1.18">極地で遭難して氷龍に<br>助けてもらうお話<br><em style="font-size:.72em;font-style:normal">（おなら有り）</em></h1>'+btn('はじめから','start()')+btn('つづきから','loadSlot(0)',!data.slots[0])+btn('ロード','slots(false)')+btn('結末と回想','gallery()')+btn('設定・操作','settings()')+'<div class="note">遭難・死別・束縛・捕食・放屁の描写を含みます</div><div class="musicHint">画面をクリックで音楽を再生</div></section>'
+ ui.innerHTML='<section><a class="library" href="../../index.html">← 作品一覧</a><small>F I L N E A</small><h1 style="font-size:2.48cqw;line-height:1.18">極地で遭難して氷龍に<br>助けてもらうお話<br><em style="font-size:.72em;font-style:normal">（おなら有り）</em></h1>'+btn('はじめから','start()')+btn('つづきから','loadSlot(0)',!data.slots[0])+btn('ロード','slots(false)')+btn('回想・ヒント','gallery()')+btn('設定・操作','settings()')+'<div class="note">遭難・死別・束縛・捕食・放屁の描写を含みます</div><div class="musicHint">画面をクリックで音楽を再生</div></section>'
 }
 function start(s={path:[],pos:0}){replaying=false;
  resetGas();prev='';stop();closeBox();playing=true;main.className='';path=s.path.slice();pos=s.pos;frames=timeline();if(s.v===7||s.v===8){const anchor=frames.filter(f=>s.v===7?!f.extra:f.extra!==9)[s.pos];pos=anchor?frames.indexOf(anchor):0}draw(false)
@@ -329,12 +330,12 @@ function draw(sound=true){
  if(r.end){
   if(!replaying){data.clear[r.end]=true;(data.replayPaths??={})[r.end]=path.slice()}
   let [e,name]=r.title.split('　')
-  ui.innerHTML='<section class="finish"><small>'+e+'</small><h2>'+name+'</h2>'+btn('結末と回想','gallery()')+btn('タイトルへ','home()')+'</section>'
+  ui.innerHTML='<section class="finish"><small>'+e+'</small><h2>'+name+'</h2>'+NibiHints.reviewButton(r.end)+btn('結末と回想','gallery()')+btn('タイトルへ','home()')+'</section>'
  }else if(r.report){
   let [date,x,y]=r.report
   ui.innerHTML='<div class="journal"><div class="leaf"><small>第七観測班　｜　野外手帳<span>北緯 81°　　No. 0'+(1+r.i/3)+'</span></small><h2>'+r.title+'</h2><b>'+date+'</b><p>'+x+'<br>'+y+'</p><footer>ページをめくる　›</footer></div></div>'+foot
  }else if(r.opts){
-  ui.innerHTML='<header>'+r.title+'</header><section class="options">'+r.opts.map((s,k)=>btn(s,'choose('+k+')')).join('')+'</section>'+foot
+  ui.innerHTML='<header>'+r.title+'</header><section class="options">'+NibiHints.choices(path,r.opts)+'</section>'+foot
  }else ui.innerHTML='<header>'+(replaying?'再演　／　':'')+r.title+'</header><article><b>'+(r.who||'◇')+'</b><p>'+r.text+'</p>'+bar+'</article>'
  if(!replaying){data.slots[0]=snap();write()}
 }

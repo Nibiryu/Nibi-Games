@@ -44,7 +44,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
 
 function closeBox(){cancelPreview();panel.innerHTML=''}
 function home(){replaying=false;stop();closeBox();playing=false;main.className='home';ui.hidden=false;hiddenUI=false;clearSmoke();sound.clear('gas');sound.clear('fx');art({bg:'title'})
- ui.innerHTML='<section><a class="library" href="../../index.html">← 作品一覧</a><small>V E L S I A</small><h1>高貴な雌龍の家に<br>泊めてもらう話<br><em>（おなら有り）</em></h1>'+btn('はじめから','beginStory()')+btn('つづきから','loadSlot(0)',!data.slots[0])+btn('ロード','slots(false)')+btn('結末と回想','gallery()')+btn('設定・操作','settings()')+'</section><button class=musicSwitch>♪　タイトル曲を再生</button>';let sw=q('.musicSwitch');sw.hidden=!!sound.ac;sw.onclick=()=>{audio();sw.hidden=true}}
+ ui.innerHTML='<section><a class="library" href="../../index.html">← 作品一覧</a><small>V E L S I A</small><h1>高貴な雌龍の家に<br>泊めてもらう話<br><em>（おなら有り）</em></h1>'+btn('はじめから','beginStory()')+btn('つづきから','loadSlot(0)',!data.slots[0])+btn('ロード','slots(false)')+btn('回想・ヒント','gallery()')+btn('設定・操作','settings()')+'</section><button class=musicSwitch>♪　タイトル曲を再生</button>';let sw=q('.musicSwitch');sw.hidden=!!sound.ac;sw.onclick=()=>{audio();sw.hidden=true}}
 function beginStory(){start()}
 function start(s={path:[],pos:0}){replaying=false;
  const nextPath=s.path.slice(),nextBook=setup(story(nextPath))
@@ -59,10 +59,10 @@ function snap(){return {pos,path:path.slice(),title:book[pos].title,date:new Dat
 function draw(){
  hiddenUI=false;ui.hidden=false
  const r=book[pos];if(timer&&(!r.text||!data.seen[key(r)]))stop();if(book[pos-1]?.bg!==r.bg&&!r.puff&&r.bg!=='end3')clearSmoke();art(r)
- if(r.end){stop();clearSmoke();sound.scene(...music(r));if(r.end!==5)sound.play('finish','ui');if(!replaying){data.clear[r.end]=true;(data.replayPaths??={})[r.end]=path.slice()};write();ui.innerHTML='<section class="'+(r.end===5?'lost':'complete')+'"><small>'+(r.end===5?'GAME OVER':'END　0'+r.end)+'</small><h2>'+ends[r.end-1]+'</h2>'+btn('結末と回想','gallery()')+btn('タイトルへ','home()')+'</section>';return}
+ if(r.end){stop();clearSmoke();sound.scene(...music(r));if(r.end!==5)sound.play('finish','ui');if(!replaying){data.clear[r.end]=true;(data.replayPaths??={})[r.end]=path.slice()};write();ui.innerHTML='<section class="'+(r.end===5?'lost':'complete')+'"><small>'+(r.end===5?'GAME OVER':'END　0'+r.end)+'</small><h2>'+ends[r.end-1]+'</h2>'+NibiHints.reviewButton(r.end)+btn('結末と回想','gallery()')+btn('タイトルへ','home()')+'</section>';return}
  if(!replaying){data.slots[0]=snap();write()}
  if(r.opts){stop();sound.scene(...music(r))}const bar='<nav>'+btn('履歴','logView()')+btn('戻る','back()',!pos)+(replaying?btn('回想に戻る','leaveReplay()'):btn('セーブ','slots(true)')+btn('ロード','slots(false)'))+'<button id="readSkip" class="'+(timer?'active':'')+'">'+(timer?(data.toggleSkip?'停止':'送り中'):'既読送り')+'</button>'+btn('設定','settings()')+btn('隠す','hideUI()')+btn('タイトル','home()')+'</nav>'
- if(r.opts){stop();ui.innerHTML='<section class="options">'+r.opts.map((s,i)=>btn(s,'choose('+i+')')).join('')+'</section><article style="height:4.3cqw">'+bar+'</article>';return}
+ if(r.opts){stop();ui.innerHTML='<section class="options">'+NibiHints.choices(path,r.opts)+'</section><article style="height:4.3cqw">'+bar+'</article>';return}
  ui.innerHTML='<header>'+(replaying?'再演　／　':'')+r.title+'</header><article><b>'+(r.who||'◇')+'</b><p>'+r.text+'</p>'+bar+'</article>'
  if(!timer)cue(r)
 }
@@ -120,7 +120,8 @@ function gallery(){
  const rows=keys.map((c,k)=>{
   const i=c,open=i?data.clear[c]:count
   const title='0'+i+'　'+ends[k]
-  return '<span>'+(open?title:'未到達')+'</span>'+btn('スチル閲覧','viewCG('+i+')',!open)+(i?btn('再演','replayEnding('+i+')',!open):'<span></span>')
+  if(i&&!open&&count)return NibiHints.row(c,false,title,count)
+  return (i?NibiHints.row(c,open,title,count):'<span>'+title+'</span>')+btn('スチル閲覧','viewCG('+i+')',!open)+(i?btn('再演','replayEnding('+i+')',!open):'<span></span>')
  }).join('')
  box('結末と回想　'+count+' / '+ends.length,'<div style="display:grid;grid-template-columns:1fr 19cqw 19cqw;align-items:center;gap:.5cqw 1.5cqw;width:76cqw;text-align:left">'+rows+'</div>')
 }

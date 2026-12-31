@@ -1,5 +1,5 @@
 const ends=['いじわるな迷子札','私の全部を受け入れて','台無しのロマンチック','不器用な愛の証','竜の晩餐']
-function story(path){
+function story(path,guideRows){
  let slights=0,a=[],p={A:0,R:0,P:0,T:0,S:0,D:0,G:0,W:0},c=0,bg,title,face
  function lines(...ss){for(let s of ss){
  if(!s)continue
@@ -11,6 +11,7 @@ function story(path){
  function scene(b,n,...s){bg=b;title=n;face='';lines(...s)}
  function ask(...opts){
  const rows=opts.map(o=>o.split('|')),j=path[c++]
+ if(guideRows)guideRows.push(rows)
  if(j===undefined){a.push({bg,title,face,opts:rows.map(r=>r[0])});return true}
  let [label,score,reply]=rows[j]
  if(/A-/.test(score))slights++

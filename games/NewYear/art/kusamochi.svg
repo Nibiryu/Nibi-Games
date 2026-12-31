@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 74">
+<title>草もち</title>
+<defs>
+<linearGradient id="m" x2="0" y2="1"><stop stop-color="#e4f4aa"/><stop offset=".55" stop-color="#a4ca68"/><stop offset="1" stop-color="#587f3e"/></linearGradient>
+<g id="line" fill="#ffe4a2"><path d="M0 40l77-1 15-6 16 7-16 7-15-6zm82 0 10 4 10-4-10-4z" fill-rule="evenodd"/><path d="M65 34Q89 30 102 21Q93 32 65 34M65 46Q89 50 102 59Q93 48 65 46M48 40l5-4 5 4-5 4z"/></g>
+</defs>
+<use href="#line"/><use href="#line" transform="translate(300 0) scale(-1 1)"/>
+<g stroke="#ffe6ac" stroke-width="2" stroke-linejoin="round">
+<path fill="#87243b" d="M106 44Q150 29 194 44Q185 62 163 62L160 66H140L137 62Q115 61 106 44Z"/>
+<ellipse cx="150" cy="44" rx="44" ry="9" fill="#351932"/>
+<path fill="#568451" d="M146 44Q171 14 195 15Q184 39 146 44Z"/><path d="M155 40L187 21"/>
+<path fill="url(#m)" d="M119 41C117 25 132 12 149 13S179 26 178 40C176 52 121 52 119 41Z"/>
+</g>
+<path d="M128 31Q132 20 145 19" stroke="#ffffde" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path fill="#55753a" d="M137 36l4-2-2 4zm16-11 4 2-3 2zm10 14 3-5 1 4zm-16 3 3-3 2 3z"/>
+<path fill="#ffedba" d="M114 10l2 7 6 2-6 2-2 7-2-7-6-2 6-2zM172 1l2 6 5 2-5 1-2 6-2-6-5-1 5-2z"/>
+</svg>

@@ -1,0 +1,35 @@
+#nhPanel{box-sizing:border-box;position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:1cqw;width:86cqw;max-width:none;height:46cqw;max-height:none;overflow:hidden;padding:2cqw;border:1px solid var(--nh);background:#090e19a6;color:#fff;font-size:1.65cqw;line-height:1.65}
+#nhPanel h2{font-size:2cqw;color:var(--nh);margin:0}
+#nhPanel .nhBody,#nhPanel .nhLinks,#nhPanel .nhQuote{position:static;width:auto;height:auto;max-height:none;overflow:auto;padding:0;background:none;border:none}
+#nhPanel .nhBody{align-content:safe center;overscroll-behavior:contain}
+#nhPanel p,#nhPanel ol{margin:1cqw 3cqw;text-align:left}
+#nhPanel li{padding:.32cqw;border-bottom:1px solid #ffffff26}
+#nhPanel .nhQuote{display:flex;align-items:center}
+#nhPanel img{position:static;object-fit:contain;width:34cqw;height:28cqw;transform:none;opacity:1}
+#nhPanel button,#ui section.options .nhNav button{display:inline-block;width:auto;min-width:0;margin:.3cqw;padding:.55cqw 1.1cqw;font-size:1.45cqw}
+#nhPanel .nhBody button{width:34cqw;margin:1cqw}
+#nhPanel small{color:var(--nh);font-size:1.4cqw}
+#ui section.options .nhNav{position:absolute;right:2cqw;top:1cqw;width:auto;display:flex;flex-direction:column-reverse;align-items:flex-end;z-index:4;font-size:1.2cqw}
+#ui section.options .nhNav b{background:#1c1015ef;color:#ffd4bb;padding:.65cqw}
+#ui section.options .nhNav button{background:#101622ee;color:#fff}
+aside button[onclick^="NibiHints.show"]{font-size:1.32cqw;letter-spacing:normal;white-space:normal;padding:.4cqw}
+
+#nhPanel .nhLinks,#nhPanel .nhBody{text-align:center;line-height:1.6}
+#nhPanel .nhLinks button,#ui section.options .nhNav button{height:auto;line-height:1.6;letter-spacing:.03em}
+#nhPanel .nhBody ol{padding-left:2.4em}
+#nhPanel .nhBody li{text-align:left}
+#nhPanel .nhBody li::marker{color:var(--nh)}
+#nhPanel .nhBody button:focus-visible,#nhPanel .nhLinks button:focus-visible{outline:2px solid var(--nh)}
+#ui section.options .nhNav button{border:1px solid #ffffff68;border-radius:.5cqw}
+
+
+#nhPanel .nhBody:has(.nhChart){align-content:start}
+#nhPanel .nhChart,#nhPanel .nhMetric{width:auto;max-height:none;border:0;background:none;overflow:visible;padding:0;margin:0 3cqw;text-align:left;line-height:1.45}
+#nhPanel .nhChart h3{margin:.65cqw 0 .2cqw;font-size:1.45cqw;letter-spacing:.04em}
+#nhPanel .nhMetric{display:grid;grid-template-columns:9cqw 1fr 12cqw;gap:1cqw;align-items:center;margin:.24cqw 0;font-size:1.34cqw}
+#nhPanel .nhMetric span:last-child{font-size:1.18cqw}
+#nhPanel .nhTrack{position:relative;display:block;background:#ffffff20;height:1.06cqw;border-radius:.2cqw}
+#nhPanel .nhTrack b,#nhPanel .nhTrack i{position:absolute;display:block;inset:auto;top:0;height:100%;border-radius:.13cqw}
+#nhPanel .nhTrack i{width:.18cqw;top:-20%;height:140%;background:white;box-shadow:0 0 2px #000}
+#nhPanel .nhTrack i.origin{background:#8d9bb8}
+#nhPanel .nhChart small{display:block;margin-top:1cqw;font-size:1.16cqw;color:#d1d6e4}

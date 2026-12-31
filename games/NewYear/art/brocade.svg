@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 144" width="120" height="144">
+ <defs>
+ <g id="leaf" fill="#fa7eab" stroke="#ffadc5" stroke-width=".8">
+ <path d="M60 1Q53 22 31 36T1 72Q10 54 33 41T60 1"/>
+ <path d="M60 19C53 43 19 47 21 65C23 78 43 73 36 63Q30 58 29 67C23 61 34 52 43 49C62 42 54 74 42 75Q58 76 60 61Z"/>
+ <path d="M60 141Q56 117 34 109T1 72Q12 96 33 103T60 141M60 121Q54 102 36 98C21 94 22 78 33 78Q41 80 36 87Q30 90 31 83C26 90 39 93 45 94Q55 96 60 87Z"/>
+ </g></defs>
+ <use href="#leaf"/><use href="#leaf" transform="translate(120) scale(-1 1)"/>
+ <path fill="#ffd082" d="M60 88C55 81 42 75 46 66Q51 58 60 68Q69 58 74 66C78 75 65 81 60 88M0 62L4 72 0 82 -4 72ZM120 62L124 72 120 82 116 72Z"/>
+</svg>

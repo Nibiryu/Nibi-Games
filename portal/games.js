@@ -33,5 +33,15 @@ const games = [
     description: "雪の下から僕を掘り出した白い龍、フィルネア。命の恩人にとって、どうやら僕は久しぶりのおもちゃらしい。おなら多め、バッドエンド有り。",
     cover: "games/Filnea_VN/game/title.png",
     url: "games/Filnea_VN/Filnea_VN.html"
+  },
+  {
+    "title": "【短編】にびりぅと一緒に初日の出を見よう！（おなら）",
+    "added": "2027-01-01",
+    "updated": "2027-01-01",
+    "kana": "にびりぅ",
+    "genre": "お正月特別編 ／ 約２分",
+    "description": "「一生忘れられない初日の出、見たくない？」元旦の朝、にびりぅと海の見える丘で待ち合わせ。風下に立つときはご注意を。",
+    "cover": "games/NewYear/cover.svg",
+    "url": "games/NewYear/index.html"
   }
 ]
