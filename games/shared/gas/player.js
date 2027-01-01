@@ -5,7 +5,7 @@ window.GasLibrary=(()=>{
  const random=id=>1+Math.floor(Math.random()*pack(id).clips.length)
  let active
  function stop(){if(active){active.pause();active=null}}
- function start(data,i,preview,extra){
+ function start(data,i,preview,extra,variantSrc){
   stop()
   const id=data.mode,p=pack(id)
   // Keep scene identifiers independent of the file order used in auditions.
@@ -21,11 +21,16 @@ window.GasLibrary=(()=>{
   }
   const vol=id==='off'?0:(data.vol??45)/100
   const gain=id==='deep'?[1,1,1,1,.9174,.91][n-1]??1:1
-  const audio=vol>0?new Audio(src):null
+  const variant=!preview&&variantSrc
+  const audio=vol>0?new Audio(variant||src):null
   let tail=null,failed=false
   if(audio){
    active=audio;audio.volume=Math.min(1,vol*gain)
-   audio.play().catch(()=>{failed=true})
+   audio.play().catch(()=>{
+    if(!variant||active!==audio){failed=true;return}
+    audio.src=src
+    audio.play().catch(()=>{failed=true})
+   })
   }
   const init=performance.now()
   function age(now){

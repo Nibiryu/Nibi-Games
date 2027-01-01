@@ -1,0 +1,43 @@
+body{background:#030c19}#ui[hidden]{display:none}
+.home section{padding-left:6%;gap:.67cqw;background:linear-gradient(90deg,#041226da,#09182a79 32%,transparent 62%)}
+.home h1{font-size:3.55cqw;letter-spacing:.08em;line-height:1.32;margin:.25cqw 0 .85cqw;text-shadow:0 .15cqw .8cqw #031128}
+.home #ui small:before,aside h2:before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 42'%3E%3Cg stroke='%23adf3ff' fill='none'%3E%3Cpath d='M0 21H71L90 2 109 21H180M45 21L74 25 90 40 106 25 135 21M90 1V41M78 9L102 33M78 33L102 9M68 21H112M84 7L90 13 96 7M84 35L90 29 96 35'/%3E%3Cpath fill='%23fff' d='M90 15L94 21 90 27 86 21Z'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.note{font:1cqw sans-serif;margin-top:.6cqw;text-shadow:0 1px 3px black}
+button,aside nav,.home .library{background-color:#102f2ced}aside button.active{background:#27607e}
+aside select{font-size:1.25cqw;padding:.22cqw;background:#112c40;color:white}
+aside div{font-size:1.48cqw}article p{line-height:1.31}
+.finish{background:linear-gradient(90deg,#031325c4,#04152a75,#031325c4);text-shadow:0 1px 8px black;animation:veilIn 1.4s}
+.finish small{font-size:1.9cqw}.finish h2{font-size:3.4cqw;letter-spacing:.16em;margin-bottom:2cqw}
+figure img{animation:none}figure img.actor{filter:drop-shadow(0 .4cqw .6cqw #06173466)}
+@media(prefers-reduced-motion:no-preference){figure .scene{animation:arrive .28s}@keyframes arrive{from{opacity:.62}}}
+.musicHint{position:absolute;right:2%;bottom:3%;padding:.45em .9em;background:#071b30c9;font:1.15cqw sans-serif;border-radius:1em}body.soundOn .musicHint{display:none}
+
+.passage{position:absolute;inset:0;display:grid;place-items:center;cursor:pointer}
+/* Time passing */
+.passage{z-index:8;background:#07131f;color:#f0f6ff;font:2.35cqw "Yu Mincho",serif;letter-spacing:.35em;animation:coverTime var(--duration) both}
+@keyframes coverTime{from{opacity:0}35%,100%{opacity:1}}
+@keyframes sunMove{from{transform:translateY(25cqw)}to{transform:translateY(0)}}
+@keyframes unveil{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.leaf{animation:none}}
+
+/* Clear stray low-alpha matte before casting a shadow. */
+figure .actor{filter:url(#cleanEdge) drop-shadow(0 .35cqw .7cqw #210a2870)}
+
+
+.passage.days{background:linear-gradient(165deg,#061c24,#174842);color:#f2da9e}
+.passage.reveal{pointer-events:none;animation:unveil .34s both}
+figure .actor{width:100%;height:78%;left:5%;top:1.5%;object-position:center bottom}
+figure .prop{left:8%;top:46%;height:23%;width:20%;filter:drop-shadow(0 .55cqw .7cqw #041411a8)}
+.home section{background:linear-gradient(90deg,#031c20fa,#092522aa 30%,transparent 62%)}
+.home #ui small:before,aside h2:before{content:"";display:block;width:100%;height:3cqw;background:url("lotus.svg") center/contain no-repeat}
+.home h1{color:#fff4cf}
+section.options button{font-size:1.43cqw;width:70cqw;height:5.6cqw;line-height:1.35;padding:.4cqw 4cqw}
+article p{line-height:1.28}
+aside div{line-height:1.55}
+aside button{min-width:16cqw}
+aside nav button{min-width:6cqw}
+header,aside select{background:#082927e8}
+
+
+figure img[alt="E67"],figure img[alt="E68"]{object-position:center top}
+figure:has(img[alt="E69"])~#ui>article{top:10%;bottom:auto}

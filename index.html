@@ -22,7 +22,7 @@
 </style><main>
 <header><span aria-hidden="true">✳</span><h1>にびりぅが創作の息抜きに<wbr>AIに作らせた物語たち</h1></header>
 <div id="shelf"><label class="ordering">並び替え<select id="order"><option value="added">追加日順（新しい順）</option><option value="updated">更新日順（新しい順）</option><option value="kana">ヒロイン名（五十音順）</option></select></label></div></main>
-<script src="portal/games.js?v=ny2027b"></script>
+<script src="portal/games.js?v=nerevas2027"></script>
 <script>
 const refreshers=[]
 function showProgress(label,key,total,endingIds){
@@ -43,7 +43,7 @@ function showProgress(label,key,total,endingIds){
  for(let i=0;i<total;i++)dots.append(document.createElement(i<count?'b':'i'))
  label.append(dots)
 }
-const covers={"velsia.v5": ["VELSIA", "games/Velsia_VN/assets/ui/crest.svg", "#ffdaa0", "#300d2b", "right", ["高貴な雌龍の家に", "泊めてもらう話"]], "lucia.ui3": ["LUCIA", "portal/lucia.svg", "#ead5ff", "#211338", "left", ["パーソナルAIが", "身体をもらって", "一緒に暮らす話"]], "filnea.v1": ["FILNEA", "portal/filnea.svg", "#acf2ff", "#041b36", "left", ["極地で遭難して氷龍に", "助けてもらうお話"]]}
+const covers={"velsia.v5": ["VELSIA", "games/Velsia_VN/assets/ui/crest.svg", "#ffdaa0", "#300d2b", "right", ["高貴な雌龍の家に", "泊めてもらう話"]], "lucia.ui3": ["LUCIA", "portal/lucia.svg", "#ead5ff", "#211338", "left", ["パーソナルAIが", "身体をもらって", "一緒に暮らす話"]], "filnea.v1": ["FILNEA", "portal/filnea.svg", "#acf2ff", "#041b36", "left", ["極地で遭難して氷龍に", "助けてもらうお話"]], "nerevas.v1": ["NEREVAS", "games/Nerevas_VN/game/lotus.svg", "#a1f6dc", "#062d38", "left", ["水神様の生贄に", "なる話"]]}
 const cards=[]
 for(const {added,updated,kana,title,cover,url,genre,description,ai=true,ad,saveKey,endings,endingIds} of games){
  const a=document.createElement('a')
